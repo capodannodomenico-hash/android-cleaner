@@ -21,11 +21,11 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Installa Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Componenti Android necessari
-        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
+      - name: Componenti Android SDK (già presente sul runner)
+        run: |
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" "platforms;android-34" "build-tools;34.0.0"
 
       - name: Installa Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -53,3 +53,4 @@ jobs:
           body: Scarica AndroidCleaner.apk qui sotto e installalo sul telefono.
           files: AndroidCleaner.apk
           make_latest: true
+
